@@ -100,8 +100,11 @@
     align-items: center;
     gap: 8px;
   }
+  .type-tab { cursor: pointer; }
   .type-tab.general { background: var(--navy); color: white; }
+  .type-tab.general.inactive { background: #f0f2f7; color: var(--navy); border: 2px solid #d0d5e5; }
   .type-tab.gap { background: var(--red-light); color: var(--red); border: 2px solid var(--red); }
+  .type-tab.gap.inactive { background: var(--gray-bg); color: var(--gray-hint); border: 2px solid var(--border); }
   .type-tab-label { font-size: 10px; opacity: 0.65; display: block; margin-bottom: 1px; }
 
   /* ── 체크리스트 ── */
@@ -474,13 +477,13 @@
 
   <!-- 계약 유형 안내 -->
   <div class="type-tabs">
-    <div class="type-tab general">
+    <div class="type-tab general" id="tab-general" onclick="scrollToSection('sample-general', 'tab-general', 'tab-gap')">
       <div>
         <span class="type-tab-label">일반 매매</span>
         일반매매 계약문자
       </div>
     </div>
-    <div class="type-tab gap">
+    <div class="type-tab gap" id="tab-gap" onclick="scrollToSection('sample-gap', 'tab-gap', 'tab-general')">
       <div>
         <span class="type-tab-label">갭투자</span>
         갭투자 계약문자
@@ -631,7 +634,7 @@
   <!-- ─────────────────────────────────── -->
   <!-- 샘플 양식 1 : 일반매매              -->
   <!-- ─────────────────────────────────── -->
-  <div class="sample-section">
+  <div class="sample-section" id="sample-general">
     <div class="sample-section-header">
       <span class="sample-badge general">일반매매</span>
       <h2 class="sample-title">일반매매 계약문자 샘플</h2>
@@ -768,7 +771,7 @@
   <!-- ─────────────────────────────────── -->
   <!-- 샘플 양식 2 : 갭투자               -->
   <!-- ─────────────────────────────────── -->
-  <div class="sample-section">
+  <div class="sample-section" id="sample-gap">
     <div class="sample-section-header">
       <span class="sample-badge gap">갭투자</span>
       <h2 class="sample-title">갭투자 계약문자 샘플</h2>
@@ -927,5 +930,21 @@
   </div>
 
 </div>
+<script>
+  function scrollToSection(targetId, activeTabId, inactiveTabId) {
+    // 탭 스타일 전환
+    const activeTab = document.getElementById(activeTabId);
+    const inactiveTab = document.getElementById(inactiveTabId);
+    activeTab.classList.remove('inactive');
+    inactiveTab.classList.add('inactive');
+
+    // 해당 섹션으로 부드럽게 스크롤
+    const target = document.getElementById(targetId);
+    if (target) {
+      const y = target.getBoundingClientRect().top + window.scrollY - 32;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+</script>
 </body>
 </html>
