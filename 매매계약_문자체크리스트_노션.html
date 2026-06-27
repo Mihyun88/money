@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>매매계약 문자 체크리스트 | 착한언니복덕방</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #1a2f5e;
+    --red: #c0392b;
+    --gray-bg: #f5f5f5;
+    --gray-sub: #555555;
+    --gray-hint: #999999;
+    --yellow: #f9c74f;
+    --blue-light: #f5f8ff;
+    --red-light: #fff5f4;
+    --border: #ebebeb;
+  }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    background: #f7f7f5;
+    color: #37352f;
+    line-height: 1.7;
+  }
+
+  .page-wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    background: white;
+    min-height: 100vh;
+    padding: 72px 64px 120px;
+  }
+
+  /* ── 헤더 ── */
+  .brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--navy);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    letter-spacing: 0.8px;
+  }
+  .brand-tag::before { content: '■'; color: var(--red); font-size: 7px; }
+
+  .page-title {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .page-subtitle {
+    font-size: 15px;
+    color: var(--gray-sub);
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+
+  .divider {
+    height: 2px;
+    background: linear-gradient(to right, var(--red), var(--navy), transparent);
+    margin-bottom: 44px;
+    border-radius: 2px;
+  }
+
+  /* ── 섹션 라벨 ── */
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: var(--gray-hint);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  /* ── 계약 유형 탭 ── */
+  .type-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 44px;
+  }
+  .type-tab {
+    flex: 1;
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .type-tab.general { background: var(--navy); color: white; }
+  .type-tab.gap { background: var(--red-light); color: var(--red); border: 2px solid var(--red); }
+  .type-tab-label { font-size: 10px; opacity: 0.65; display: block; margin-bottom: 1px; }
+
+  /* ── 체크리스트 ── */
+  .checklist { display: flex; flex-direction: column; gap: 16px; margin-bottom: 56px; }
+
+  .check-item {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .check-item:hover { box-shadow: 0 3px 14px rgba(26,47,94,0.07); border-color: #ccc; }
+  .check-item.urgent { border-color: var(--red); }
+
+  .check-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 20px;
+  }
+  .check-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    font-size: 14px;
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .check-item.urgent .check-num { background: var(--red); }
+  .check-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.4px;
+  }
+  .check-item.urgent .check-title { color: var(--red); }
+
+  .check-body { padding: 0 20px 16px 65px; display: flex; flex-direction: column; gap: 8px; }
+  .check-desc { font-size: 13.5px; color: var(--gray-sub); line-height: 1.6; }
+
+  .ex {
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  .ex.navy { background: var(--blue-light); border-left: 4px solid var(--navy); color: var(--navy); }
+  .ex.red  { background: var(--red-light);  border-left: 4px solid var(--red);  color: var(--red); font-weight: 700; }
+
+  .warn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #c0882b;
+    font-weight: 700;
+    background: #fff9f0;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .must-label { font-size: 11.5px; color: var(--gray-hint); font-weight: 600; }
+
+  /* 위약금 비교 */
+  .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cmp {
+    border-radius: 9px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .cmp.buyer { background: var(--blue-light); border: 1.5px solid var(--navy); }
+  .cmp.seller { background: var(--red-light); border: 1.5px solid var(--red); }
+  .cmp-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; margin-bottom: 4px; }
+  .cmp.buyer .cmp-label { color: var(--navy); }
+  .cmp.seller .cmp-label { color: var(--red); }
+  .cmp-val { font-weight: 700; font-size: 13.5px; }
+  .cmp.buyer .cmp-val { color: var(--navy); }
+  .cmp.seller .cmp-val { color: var(--red); }
+
+  /* 10번 효력문구 박스 */
+  .navy-dark {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .navy-dark .dark-title {
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .navy-dark .phrase { display: flex; flex-direction: column; gap: 7px; }
+  .navy-dark .phrase-item {
+    background: rgba(255,255,255,0.1);
+    border-radius: 7px;
+    padding: 9px 13px;
+    color: white;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .navy-dark .phrase-item::before { content: '✓'; color: var(--yellow); font-weight: 900; }
+
+  /* ── 계약 동의 및 이행 절차 공통 박스 ── */
+  .procedure-box {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 8px;
+    background: #fafafa;
+  }
+  .procedure-box .proc-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gray-hint);
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+  }
+  .procedure-box .proc-text {
+    font-size: 13.5px;
+    color: #333;
+    line-height: 1.75;
+  }
+  .procedure-box .proc-text strong { color: var(--red); }
+  .procedure-box .proc-text .amount-highlight {
+    font-weight: 900;
+    color: var(--navy);
+  }
+
+  /* ── 샘플 양식 섹션 공통 ── */
+  .sample-section {
+    margin-top: 56px;
+    padding-top: 44px;
+    border-top: 2px solid var(--border);
+  }
+  .sample-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .sample-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .sample-badge.general { background: var(--navy); color: white; }
+  .sample-badge.gap { background: var(--red); color: white; }
+
+  .sample-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -0.8px;
+  }
+  .sample-desc {
+    font-size: 13px;
+    color: var(--gray-hint);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  /* 샘플 양식 — 좌우 2단 */
+  .sample-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .sample-col { display: flex; flex-direction: column; gap: 10px; }
+
+  .sample-field {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .sample-field-label {
+    background: var(--gray-bg);
+    padding: 8px 14px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--gray-sub);
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sample-field-label .field-num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    font-size: 10px;
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .sample-field-label .field-num.red { background: var(--red); }
+  .sample-field-value {
+    padding: 11px 14px;
+    font-size: 13px;
+    color: #222;
+    line-height: 1.6;
+  }
+  .sample-field-value .red-val { color: var(--red); font-weight: 700; }
+  .sample-field-value .navy-val { color: var(--navy); font-weight: 700; }
+  .sample-field-value .hint { color: var(--gray-hint); font-size: 12px; }
+
+  /* 계약 동의 절차 박스 (샘플 하단) */
+  .agreement-box {
+    background: var(--red-light);
+    border: 1.5px solid var(--red);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 4px;
+  }
+  .agreement-box .ag-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--red);
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+  .agreement-box .ag-text {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.75;
+  }
+  .agreement-box .ag-text strong { color: var(--red); font-weight: 800; }
+  .agreement-box.navy-ag {
+    background: var(--blue-light);
+    border-color: var(--navy);
+  }
+  .agreement-box.navy-ag .ag-title { color: var(--navy); }
+  .agreement-box.navy-ag .ag-text strong { color: var(--navy); }
+
+  /* 체크포인트 요약 박스 */
+  .summary-box {
+    background: var(--gray-bg);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 12px;
+  }
+  .summary-box .sum-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--gray-sub);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .summary-box ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .summary-box ul li {
+    font-size: 12.5px;
+    color: #444;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .summary-box ul li::before { content: '✓'; position: absolute; left: 0; color: var(--navy); font-weight: 800; font-size: 11px; top: 1px; }
+
+  /* 갭투자 전용 강조 */
+  .gap-only-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #fff8f8;
+    border: 1.5px solid var(--red);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+  .gap-only-notice .notice-badge {
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+  .gap-only-notice .notice-text {
+    font-size: 12.5px;
+    color: #444;
+    line-height: 1.6;
+  }
+  .gap-only-notice .notice-text strong { color: var(--red); font-weight: 800; }
+
+  /* ── 풀 샘플 문자 텍스트 박스 ── */
+  .full-sample {
+    background: #f9f9f9;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #333;
+    line-height: 1.85;
+    white-space: pre-wrap;
+  }
+  .full-sample .fs-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gray-hint);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  /* ── 주의사항 박스 ── */
+  .caution-box {
+    background: #fffbf0;
+    border: 1.5px solid #e8d066;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 12px;
+  }
+  .caution-box .cau-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #b8860b;
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+  }
+  .caution-box ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .caution-box ul li {
+    font-size: 12.5px;
+    color: #555;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .caution-box ul li::before { content: '!'; position: absolute; left: 0; color: #c09030; font-weight: 900; font-size: 11px; top: 1px; }
+
+  /* ── 풋터 ── */
+  .footer {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 2px solid var(--border);
+    text-align: center;
+  }
+  .footer-brand-name { font-size: 17px; font-weight: 900; color: var(--navy); letter-spacing: -0.5px; }
+  .footer-sub { font-size: 12.5px; color: var(--gray-hint); line-height: 1.9; margin-top: 6px; }
+  .footer-sub a { color: var(--red); font-weight: 700; text-decoration: none; }
+
+  @media (max-width: 620px) {
+    .page-wrapper { padding: 44px 22px 80px; }
+    .page-title { font-size: 26px; }
+    .sample-layout { grid-template-columns: 1fr; }
+    .compare-row { grid-template-columns: 1fr; }
+    .type-tabs { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- 헤더 -->
+  <div class="brand-tag">착한언니복덕방</div>
+  <h1 class="page-title">매매계약 문자<br>체크리스트</h1>
+  <p class="page-subtitle">계약 전 꼭 확인해야 할 핵심 10가지</p>
+
+  <div class="divider"></div>
+
+  <!-- 계약 유형 안내 -->
+  <div class="type-tabs">
+    <div class="type-tab general">
+      <div>
+        <span class="type-tab-label">일반 매매</span>
+        일반매매 계약문자
+      </div>
+    </div>
+    <div class="type-tab gap">
+      <div>
+        <span class="type-tab-label">갭투자</span>
+        갭투자 계약문자
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">핵심 체크리스트 10가지</div>
+
+  <div class="checklist">
+
+    <div class="check-item">
+      <div class="check-header">
+        <div class="check-num">1</div>
+        <div class="check-title">부동산 표시 (주소)</div>
+      </div>
+      <div class="check-body">
+        <p class="check-desc">동·호수·타입까지 정확히. 특정 안 되면 분쟁 발생 가능.</p>
+        <div class="ex navy">예) 마포구 대흥동 806, OO아파트 101동 1234호</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-header">
+        <div class="check-num">2</div>
+        <div class="check-title">매매금액</div>
+      </div>
+      <div class="check-body">
+        <p class="check-desc">숫자 명확히. <strong>"대략"</strong> <strong>"협의중"</strong> 표현 절대 금지. 한글 병기 필수.</p>
+        <div class="ex navy">예) 금 10억 7,000만원정 (십억칠천만원정)</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-header">
+        <div class="check-num">3</div>
+        <div class="check-title">계약금 / 약정금</div>
+      </div>
+      <div class="check-body">
+        <p class="check-desc">일부 먼저 송금 → 나머지는 계약서 작성 시 지급. 조건 명확히.</p>
+        <div class="ex navy">예) "계약금 일부 2,000만원 입금 시 계약 효력 발생"</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-header">
+        <div class="check-num">4</div>
+        <div class="check-title">계약서작성일 / 중도금 / 잔금 날짜</div>
+      </div>
+      <div class="check-body">
+        <p class="check-desc">대출·세입자 퇴거·입주 일정 전부 연결됨. 날짜 확정 필수.</p>
+        <div class="warn">⚠ "추후 협의" "쌍방협의 후 조정" 표현은 위험</div>
+        <div class="ex navy">예) 계약서작성일: 계약금 일부 입금 후 일주일 이내<br>중도금 2026.7.17 / 잔금 2026.10.27</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-header">
+        <div class="check-num">5</div>
+        <div class="check-title">등기부 권리관계 (근저당·채권)</div>
+      </div>
+      <div class="check-body">
+        <p class="check-desc">채권최고액·근저당·말소 조건 반드시 확인. 계약 전 등기부 열람 필수.</p>
+        <div class="must-label">꼭 넣을 문구 →</div>
+        <div class="ex red">"잔금일까지 근저당권을 말소하기로 한다" / "추가 설정하지 않는다"</div>
+        <div class="ex navy">예) 신한은행, 채권최고액 153,000,000원 — 잔금일까지 말소</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-header">
+        <div class="check-num">6</div>
+        <div class="check-title">현세입자 임대보증금 (갭투자 핵심)</div>
+      </div>
+      <div class="check-body">
+        <p class="check-desc">보증금·만기일·갱신권·실제 퇴거 가능일 확인. 갭투자 필수 항목.</p>
+        <div class="warn">⚠ "곧 나간다더라" 말만 믿으면 사고 — 갱신권 사용 여부 반드시 확인</div>
+        <div class="ex navy">예) 현세입자 임대보증금 금 5억 2,000만원<br>임대만기: 2028년 7월 28일 / 갱신권 사용 여부 확인 필수</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-header">
+        <div class="check-num">7</div>
+        <div class="check-title">현 시설물 상태 / 하자 관련 문구</div>
+      </div>
+      <div class="check-body">
+        <p class="check-desc">현 시설물 상태에서 매수인 현장 확인 및 등기사항전부증명서 확인 후 계약. 누수·보일러·하수도·결로·에어컨 등 하자 명시.</p>
+        <div class="must-label">꼭 넣을 문구 →</div>
+        <div class="ex red">"현 시설물 상태로 계약" / "잔금일까지 수리하기로 한다"</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-header">
+        <div class="check-num">8</div>
+        <div class="check-title">위약금 조항</div>
+      </div>
+      <div class="check-body">
+        <p class="check-desc">거의 모든 계약 문자에 포함. 계약금 일부 입금 시점부터 유효.</p>
+        <div class="compare-row">
+          <div class="cmp buyer">
+            <div class="cmp-label">매수인</div>
+            <div class="cmp-val">계약금 포기</div>
+          </div>
+          <div class="cmp seller">
+            <div class="cmp-label">매도인</div>
+            <div class="cmp-val">배액배상</div>
+          </div>
+        </div>
+        <div class="ex navy" style="font-size:12.5px">특별한 약정이 없는 한, 매수인은 지급한 금액을 포기하고 매도인은 배액배상하여 계약을 해제할 수 있다.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <div class="check-header">
+        <div class="check-num">9</div>
+        <div class="check-title">토지거래허가구역 여부</div>
+      </div>
+      <div class="check-body">
+        <p class="check-desc">서울 핵심지역 필수. 허가 불허 시 계약 자체 성립 불가. 일반매매 계약서에도 명시.</p>
+        <div class="must-label">꼭 넣을 문구 →</div>
+        <div class="ex red">"토지거래허가 불허 시 계약 무효" — 계약일 이후 허가 불허 시에도 동일 적용</div>
+      </div>
+    </div>
+
+    <div class="check-item urgent">
+      <div class="check-header">
+        <div class="check-num" style="background:var(--red)">10</div>
+        <div class="check-title" style="color:var(--red)">문자 효력 문구 — 가장 중요!</div>
+      </div>
+      <div class="check-body">
+        <p class="check-desc">마지막에 꼭 넣어야 법적 효력 발생. 문자+계약+입금으로 계약 성립. 서면 전이라도 효력 발생.</p>
+        <div class="navy-dark">
+          <div class="dark-title">아래 문구 중 하나 이상 반드시 포함</div>
+          <div class="phrase">
+            <div class="phrase-item">"본 문자로 계약 효력을 가진다"</div>
+            <div class="phrase-item">"계약금 입금 시 계약 성립"</div>
+            <div class="phrase-item">"서면계약 전까지 유효"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /checklist -->
+
+
+  <!-- ─────────────────────────────────── -->
+  <!-- 샘플 양식 1 : 일반매매              -->
+  <!-- ─────────────────────────────────── -->
+  <div class="sample-section">
+    <div class="sample-section-header">
+      <span class="sample-badge general">일반매매</span>
+      <h2 class="sample-title">일반매매 계약문자 샘플</h2>
+    </div>
+    <p class="sample-desc">아래 항목을 참고해 실제 계약문자를 구성하세요. 각 항목은 순서대로 작성하는 것이 원칙입니다.</p>
+
+    <div class="sample-layout">
+      <div class="sample-col">
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num">1</div> 부동산의 표시</div>
+          <div class="sample-field-value">
+            서울특별시 마포구 대흥동 806<br>
+            <span class="navy-val">마포그랑자이아파트 0동 0000호</span><br>
+            <span class="hint">아파트명·동·호수 정확히 기재</span>
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num">2</div> 매매대금</div>
+          <div class="sample-field-value">
+            <span class="red-val">금 8억원정</span> (팔억원정)<br>
+            <span class="hint">숫자 + 한글 반드시 병기</span>
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num">3</div> 계약금</div>
+          <div class="sample-field-value">
+            금 8천만원 (매매액의 10%)<br>
+            계약금의 일부(매매약정금) 2천만원을 금일 입금하고,<br>
+            나머지 계약금은 서면계약서 작성 시 지급한다.
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num">4</div> 약정일 (계약서작성일)</div>
+          <div class="sample-field-value">
+            계약금 일부 입금 후 일주일 이내<br>
+            <span class="hint">분쟁 예방을 위해 구체적 날짜 권장</span>
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num">5</div> 계약일 (토지거래허가 관련)</div>
+          <div class="sample-field-value">
+            토지거래계약 허가증 발급 후, 일주일 이내 협의<br>
+            <span class="hint">토허구역 해당 시 반드시 명시</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="sample-col">
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num">6</div> 잔금일</div>
+          <div class="sample-field-value">
+            2026. 10. 27.<br>
+            <span class="hint">(쌍방협의 후 앞으로 당길 수 있다)</span>
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num">7</div> 중도금</div>
+          <div class="sample-field-value">
+            (매매약정서 작성 시 협의한다.)<br>
+            <span class="hint">중도금 없는 경우 이와 같이 표기</span>
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num">8</div> 현 시설물 상태</div>
+          <div class="sample-field-value">
+            현 시설물 상태에서 매수인 현장확인 및<br>
+            등기사항전부증명서 확인 후 계약.
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num">9</div> 등기사항 확인·유지</div>
+          <div class="sample-field-value">
+            등기사항전부증명서상 은행설정 및 기타 하자 없으며<br>
+            매도인은 <span class="navy-val">잔금일까지 현 등기부 상태를 유지</span>하기로 한다.
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num field-num" style="background:var(--red)">10</div> 위약금 / 계약해제</div>
+          <div class="sample-field-value">
+            매수인: <span class="red-val">계약금 포기</span><br>
+            매도인: <span class="red-val">배액배상</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 계약 동의 절차 -->
+    <div class="agreement-box navy-ag">
+      <div class="ag-title">계약 동의 및 이행 절차</div>
+      <div class="ag-text">
+        위 상기내용에 동의하시면<br>
+        <strong>매도인은 동의합니다. 문자를 보내주시고,</strong><br>
+        매수인은 매도인의 계좌번호를 받은 후
+        <strong>매매약정금 2천만원을 송금하시고 연락주십시오.</strong>
+      </div>
+    </div>
+
+    <!-- 체크포인트 요약 -->
+    <div class="summary-box">
+      <div class="sum-title">체크포인트 요약</div>
+      <ul>
+        <li>매매대금·계약금·중도금·잔금일 명확히 기재</li>
+        <li>현세입자 보증금 및 만기일·갱신권 확인</li>
+        <li>등기부 상태 확인 및 잔금일까지 유지 특약</li>
+        <li>계약 성립 요건 (문자+계약+입금) 명확히 기재</li>
+        <li>위약금 규정으로 분쟁 위험 최소화</li>
+      </ul>
+    </div>
+
+    <!-- 주의사항 -->
+    <div class="caution-box">
+      <div class="cau-title">주의사항</div>
+      <ul>
+        <li>계약 전 등기부등본·건축물대장 확인 필수</li>
+        <li>세입자 보증금·대출 가능 금액 사전 확인</li>
+        <li>갱신권 사용 시 퇴거 일정 직접 영향</li>
+        <li>모든 금액은 숫자+한글 병기 권장</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ─────────────────────────────────── -->
+  <!-- 샘플 양식 2 : 갭투자               -->
+  <!-- ─────────────────────────────────── -->
+  <div class="sample-section">
+    <div class="sample-section-header">
+      <span class="sample-badge gap">갭투자</span>
+      <h2 class="sample-title">갭투자 계약문자 샘플</h2>
+    </div>
+    <p class="sample-desc">세입자가 있는 상태로 매수하는 갭투자 계약. 임대보증금·갱신권 등 추가 확인 항목이 반드시 포함되어야 합니다.</p>
+
+    <div class="sample-layout">
+      <div class="sample-col">
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num red">1</div> 부동산의 표시</div>
+          <div class="sample-field-value">
+            서울특별시 착한언니시 착한언니동<br>
+            <span class="navy-val">107동 1004호</span><br>
+            <span class="hint">등기부등본과 동일하게 확인</span>
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num red">2</div> 매매대금</div>
+          <div class="sample-field-value">
+            <span class="red-val">금 10억원정</span> (십억원정)<br>
+            <span class="hint">전체 매매가격 명확히</span>
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num red">3</div> 계약금</div>
+          <div class="sample-field-value">
+            금 1억원<br>
+            2026년 6월 25일 계약금의 일부 <span class="navy-val">금 3,000만원</span>을 매도인 계좌로 입금하고,<br>
+            계약서 작성 시 금 <span class="navy-val">7,000만원</span>을 입금한다.
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num red">4</div> 계약서작성일</div>
+          <div class="sample-field-value">
+            계약금 일부 입금 후 일주일 이내<br>
+            <span class="hint">작성 시점 명확히 / 분쟁 예방 핵심 항목</span>
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num red">5</div> 중도금</div>
+          <div class="sample-field-value">
+            금 1억 5,000만원정<br>
+            2026년 7월 10일<br>
+            <span class="hint">(잔금일이 멀 경우 / 필수 아님)</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="sample-col">
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num red">6</div> 잔금지급일</div>
+          <div class="sample-field-value">
+            <span class="red-val">2026년 11월 1일</span><br>
+            <span class="hint">지급일 명확히 기재 / 소유권 이전과 연계</span>
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num red">7</div> 현세입자 임대보증금</div>
+          <div class="sample-field-value">
+            <span class="red-val">금 5억 2,000만원</span><br>
+            임대만기: 2028년 7월 28일<br>
+            <span class="red-val">갱신권 사용 여부 — 반드시 사전 확인!</span>
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num red">8</div> 현 시설물 상태</div>
+          <div class="sample-field-value">
+            현 시설물 상태에서 매수인 현장확인 및<br>
+            등기사항전부증명서 확인 후 계약.
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num red">9</div> 등기사항 확인·유지</div>
+          <div class="sample-field-value">
+            등기사항전부증명서상 은행설정 및 기타 하자 없으며<br>
+            매도인은 <span class="navy-val">잔금일까지 현 등기부 상태 유지</span>하기로 한다.
+          </div>
+        </div>
+
+        <div class="sample-field">
+          <div class="sample-field-label"><div class="field-num" style="background:var(--red)">10</div> 위약금 / 계약해제</div>
+          <div class="sample-field-value">
+            매수인: <span class="red-val">계약금 포기</span><br>
+            매도인: <span class="red-val">배액배상</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 갭투자 전용 주의 -->
+    <div class="gap-only-notice">
+      <span class="notice-badge">갭투자 ONLY</span>
+      <div class="notice-text">
+        <strong>갱신권 사용 여부를 반드시 확인</strong>하세요. 갱신권 사용 시 최대 2년 추가 거주가 가능하므로 퇴거 일정에 직접 영향을 미칩니다. 계약 전 세입자에게 직접 확인하거나 내용증명 발송을 권장합니다.
+      </div>
+    </div>
+
+    <!-- 계약 동의 절차 -->
+    <div class="agreement-box" style="margin-top:12px">
+      <div class="ag-title">계약 동의 및 이행 절차</div>
+      <div class="ag-text">
+        위 상기내용에 동의하시면<br>
+        <strong>매도인은 동의합니다. 문자를 보내주시고,</strong><br>
+        매수인은 매도인의 계좌번호를 받은 후
+        <strong>매매약정금 3,000만원을 송금하시고 연락주십시오.</strong>
+      </div>
+    </div>
+
+    <!-- 체크포인트 요약 -->
+    <div class="summary-box">
+      <div class="sum-title">체크포인트 요약</div>
+      <ul>
+        <li>매매대금·계약금·중도금·잔금일 명확히 기재</li>
+        <li>현세입자 보증금 및 만기일·갱신권 확인</li>
+        <li>등기부 상태 확인 및 잔금일까지 권리변동 금지 특약</li>
+        <li>계약 성립 요건 (문자+계약+입금) 명확히 기재</li>
+        <li>위약금 규정으로 분쟁 위험 최소화</li>
+      </ul>
+    </div>
+
+    <!-- 주의사항 -->
+    <div class="caution-box">
+      <div class="cau-title">주의사항</div>
+      <ul>
+        <li>계약 전 등기부등본·건축물대장 확인 필수</li>
+        <li>세입자 보증금·대출 가능 금액 사전 확인</li>
+        <li>갱신권 사용 시 퇴거 일정 직접 영향</li>
+        <li>모든 금액은 숫자+한글 병기 권장</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- 풋터 -->
+  <div class="footer">
+    <div style="display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:6px">
+      <span style="color:var(--red);font-size:12px">■</span>
+      <span class="footer-brand-name">착한언니복덕방</span>
+    </div>
+    <div class="footer-sub">
+      신촌자이엘라 &amp; 마포그랑자이(착한언니)부동산<br>
+      서울 아파트·오피스텔 전문 공인중개사 사무소<br>
+      <a href="tel:010-2631-4080">010-2631-4080</a> · <a href="tel:010-5788-4080">010-5788-4080</a><br>
+      <a href="https://instagram.com/goodsister4080">@goodsister4080</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
