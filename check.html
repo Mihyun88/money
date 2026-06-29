@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>집 보러 갈 때 체크리스트 | 착한언니복덕방</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2f5e;
+    --red: #c0392b;
+    --bg: #ffffff;
+    --gray-bg: #f5f5f5;
+    --gray-text: #555555;
+    --light-text: #999999;
+    --yellow: #f9c74f;
+    --border: #ebebeb;
+  }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f0f2f6;
+    color: #222;
+    line-height: 1.6;
+    padding: 20px 16px 60px;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* 헤더 */
+  .header {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 40px 36px 36px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .header-tag {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    color: #fff;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  .header h1 span {
+    color: var(--yellow);
+  }
+  .header p {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .brand-tag {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-tag span {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+  }
+  .brand-tag strong {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* 사용법 배너 */
+  .usage-banner {
+    background: #fff8e6;
+    border: 2px solid var(--yellow);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .usage-banner .icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+  .usage-banner p { font-size: 14px; color: #555; line-height: 1.6; }
+  .usage-banner strong { color: var(--navy); }
+
+  /* 섹션 */
+  .section {
+    background: #fff;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .section-header {
+    padding: 18px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-header:hover { background: #fafafa; }
+  .section-icon { font-size: 22px; flex-shrink: 0; }
+  .section-title-wrap { flex: 1; }
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+  }
+  .section-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .badge-red { background: #fff0ef; color: var(--red); }
+  .badge-navy { background: #eef1f8; color: var(--navy); }
+  .section-arrow {
+    font-size: 18px;
+    color: #ccc;
+    transition: transform 0.2s;
+  }
+  .section.open .section-arrow { transform: rotate(180deg); }
+
+  .section-body {
+    padding: 0 24px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s;
+  }
+  .section.open .section-body {
+    max-height: 2000px;
+    padding: 20px 24px 24px;
+  }
+
+  /* 체크 아이템 */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 22px; height: 22px;
+    border: 2px solid #d0d5e0;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    position: relative;
+    background: #fff;
+    transition: all 0.15s;
+  }
+  .check-box.checked {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .check-box.checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .check-text { font-size: 14px; color: #333; line-height: 1.55; flex: 1; }
+  .check-text.done { color: #aaa; text-decoration: line-through; }
+
+  /* 꿀팁 박스 */
+  .tip-box {
+    background: #f5f8ff;
+    border-left: 4px solid var(--navy);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.6;
+  }
+  .tip-box strong { color: var(--navy); display: block; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* 테이블 */
+  .check-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .check-table th {
+    background: var(--navy);
+    color: #fff;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .check-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: #444;
+    vertical-align: top;
+  }
+  .check-table tr:last-child td { border-bottom: none; }
+  .check-table tr:nth-child(even) td { background: #fafafa; }
+
+  /* 진행 바 */
+  .progress-wrap {
+    background: #fff;
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .progress-label span { font-size: 14px; font-weight: 700; color: var(--navy); }
+  .progress-label .count { font-size: 13px; color: var(--light-text); }
+  .progress-bar-bg {
+    background: var(--gray-bg);
+    border-radius: 8px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    background: linear-gradient(90deg, var(--navy), #2e4a8a);
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.4s ease;
+  }
+
+  /* 초기화 버튼 */
+  .reset-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    background: var(--gray-bg);
+    border: none;
+    border-radius: 10px;
+    color: var(--gray-text);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .reset-btn:hover { background: #e8e8e8; }
+
+  /* 하단 CTA */
+  .cta-box {
+    background: var(--red);
+    border-radius: 16px;
+    padding: 30px 28px;
+    text-align: center;
+    margin-top: 28px;
+  }
+  .cta-box h3 { color: #fff; font-size: 18px; font-weight: 900; margin-bottom: 8px; letter-spacing: -0.3px; }
+  .cta-box p { color: rgba(255,255,255,0.85); font-size: 14px; margin-bottom: 20px; line-height: 1.6; }
+  .cta-btn {
+    display: inline-block;
+    background: #fff;
+    color: var(--red);
+    font-weight: 800;
+    font-size: 15px;
+    padding: 13px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: inherit;
+  }
+  .cta-sub {
+    margin-top: 14px;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 12px 10px 48px; }
+    .header { padding: 28px 22px 24px; }
+    .header h1 { font-size: 22px; }
+    .section-body.open { padding: 16px 18px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-tag">🏠 임장 체크리스트</div>
+    <h1>집 보러 가기 전<br><span>이것만 체크</span>하세요</h1>
+    <p>계약 전 이 항목들만 확인해도<br>나중에 골치 아픈 상황을 미리 막을 수 있어요.</p>
+    <div class="brand-tag">
+      <span>by</span>
+      <strong>착한언니복덕방 @goodsister4080</strong>
+    </div>
+  </div>
+
+  <!-- 사용법 -->
+  <div class="usage-banner">
+    <div class="icon">💡</div>
+    <p><strong>사용법:</strong> 항목을 탭하면 체크됩니다. 집 보러 가기 전 미리 살펴보고, 현장에서 하나씩 확인해보세요.</p>
+  </div>
+
+  <!-- 진행률 -->
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>확인 진행률</span>
+      <span class="count" id="countText">0 / 0</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">↺ 전체 초기화</button>
+  </div>
+
+  <!-- 1. 누수/결로 -->
+  <div class="section" id="sec1">
+    <div class="section-header" onclick="toggleSection('sec1')">
+      <div class="section-icon">💧</div>
+      <div class="section-title-wrap">
+        <span class="section-title">누수 / 결로</span>
+        <span class="section-badge badge-red">⚠️ 필수</span>
+      </div>
+      <div class="section-arrow">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">집 안 모퉁이 위쪽, 벽면에 물 자국이나 균열이 있는지 확인</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">베란다 천장·벽면에 누수 흔적 확인 (비 온 직후 방문하면 더 잘 보임)</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">베란다·화장실 벽면에 곰팡이 흔적이 있는지 살피기</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">벽지나 도배가 들뜨거나 벗겨진 부분이 없는지 체크</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">구축 아파트 배관 노후화, 신축 아파트 부실 공사 가능성 둘 다 확인</div></div>
+    </div>
+  </div>
+
+  <!-- 2. 층간소음 -->
+  <div class="section" id="sec2">
+    <div class="section-header" onclick="toggleSection('sec2')">
+      <div class="section-icon">👶</div>
+      <div class="section-title-wrap">
+        <span class="section-title">층간소음 가능성</span>
+        <span class="section-badge badge-red">⚠️ 필수</span>
+      </div>
+      <div class="section-arrow">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">윗집 현관 앞에 유모차·킥보드·장난감 등 육아용품이 있는지 확인</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">가능하면 낮 시간대와 저녁 시간대 두 번 방문해서 소음 비교</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">현 거주자에게 윗집·옆집 소음 여부 직접 물어보기</div></div>
+    </div>
+  </div>
+
+  <!-- 3. 배수 -->
+  <div class="section" id="sec3">
+    <div class="section-header" onclick="toggleSection('sec3')">
+      <div class="section-icon">🚿</div>
+      <div class="section-title-wrap">
+        <span class="section-title">배수 상태</span>
+        <span class="section-badge badge-red">⚠️ 필수</span>
+      </div>
+      <div class="section-arrow">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">싱크대, 세면대, 화장실 물이 원활하게 잘 빠지는지 확인</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">살고 계신 분께 배수 상태 직접 여쭤보기</div></div>
+      <div class="tip-box">
+        <strong>🍯 꿀팁</strong>
+        하수구를 막은 채 물을 받은 뒤, 열었을 때 한꺼번에 잘 내려가는지 확인. 한 번에 안 내려가는 집도 꽤 많아요.
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 수압 -->
+  <div class="section" id="sec4">
+    <div class="section-header" onclick="toggleSection('sec4')">
+      <div class="section-icon">💦</div>
+      <div class="section-title-wrap">
+        <span class="section-title">수압</span>
+        <span class="section-badge badge-navy">✅ 확인 권장</span>
+      </div>
+      <div class="section-arrow">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">고층 세대는 수압 문제가 생길 수 있으니 반드시 직접 확인</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">신축이더라도 고층이면 꼭 체크</div></div>
+      <div class="tip-box">
+        <strong>🍯 꿀팁</strong>
+        변기 물을 내리면서 동시에 싱크대 수도꼭지를 틀어보세요. 이때 수압이 확 떨어지면 문제 있는 거예요.
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 콘센트 -->
+  <div class="section" id="sec5">
+    <div class="section-header" onclick="toggleSection('sec5')">
+      <div class="section-icon">🔌</div>
+      <div class="section-title-wrap">
+        <span class="section-title">콘센트 위치</span>
+        <span class="section-badge badge-navy">✅ 확인 권장</span>
+      </div>
+      <div class="section-arrow">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">각 방의 콘센트 위치·개수 확인 (침대·소파·TV 자리 기준으로)</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">애매한 위치의 콘센트는 가구 배치를 크게 제한할 수 있으니 체크</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">주방 콘센트 개수 확인 (밥솥·전자레인지·에어프라이어 동시 사용 고려)</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">멀티탭으로 해결 가능한지, 인테리어 공사가 필요한 수준인지 미리 판단</div></div>
+    </div>
+  </div>
+
+  <!-- 6. 바닥재 -->
+  <div class="section" id="sec6">
+    <div class="section-header" onclick="toggleSection('sec6')">
+      <div class="section-icon">🏠</div>
+      <div class="section-title-wrap">
+        <span class="section-title">바닥재 상태</span>
+        <span class="section-badge badge-navy">✅ 확인 권장</span>
+      </div>
+      <div class="section-arrow">▾</div>
+    </div>
+    <div class="section-body">
+      <table class="check-table">
+        <tr><th>바닥 종류</th><th>주요 확인 사항</th></tr>
+        <tr><td><strong>장판</strong></td><td>교체 비교적 쉬움. 들뜬 부분·오염 여부만 체크</td></tr>
+        <tr><td><strong>마루</strong></td><td>충격에 약해 스크래치·이빨 자국 여부 꼼꼼히 확인. 철거 비용이 크게 발생할 수 있음</td></tr>
+      </table>
+      <div class="check-item" style="margin-top:12px"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">반려동물을 키웠던 집이라면 몰딩·바닥 모서리 이빨 자국·스크래치 집중 확인</div></div>
+    </div>
+  </div>
+
+  <!-- 7. 주변 소음 -->
+  <div class="section" id="sec7">
+    <div class="section-header" onclick="toggleSection('sec7')">
+      <div class="section-icon">🔊</div>
+      <div class="section-title-wrap">
+        <span class="section-title">주변 소음</span>
+        <span class="section-badge badge-red">⚠️ 필수</span>
+      </div>
+      <div class="section-arrow">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">창문을 직접 열고 외부 소음 수준을 몸으로 느껴보기</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">대로변·지상철 노선·공항 근처라면 반드시 확인</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">확인 어렵다면 현 거주자에게 직접 물어보기</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">소음 심할 경우 이중 샷시 인테리어 비용도 미리 고려</div></div>
+    </div>
+  </div>
+
+  <!-- 8. 베란다 확장 -->
+  <div class="section" id="sec8">
+    <div class="section-header" onclick="toggleSection('sec8')">
+      <div class="section-icon">🚪</div>
+      <div class="section-title-wrap">
+        <span class="section-title">베란다 확장 여부</span>
+        <span class="section-badge badge-navy">✅ 확인 권장</span>
+      </div>
+      <div class="section-arrow">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">확장 시 보일러 배관 공사가 제대로 됐는지 확인</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">윗집·아랫집이 확장 안 된 경우 우풍·결로 가능성 체크</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">단열 공사 여부 확인 (겨울철 체감 온도 차이 매우 클 수 있음)</div></div>
+    </div>
+  </div>
+
+  <!-- 9. 단지 체크 -->
+  <div class="section" id="sec9">
+    <div class="section-header" onclick="toggleSection('sec9')">
+      <div class="section-icon">🏘️</div>
+      <div class="section-title-wrap">
+        <span class="section-title">단지 둘러볼 때</span>
+        <span class="section-badge badge-navy">✅ 확인 권장</span>
+      </div>
+      <div class="section-arrow">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">단지 내 청결 상태·외벽 도색 관리 상태 확인</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">자녀 있다면 비슷한 또래 아이들이 많은지 하교 시간·주말에 방문해 확인</div></div>
+      <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">직접 방문 어렵다면 단지 주민이나 담당 공인중개사에게 문의</div></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+       <a class="cta-btn" href="https://www.instagram.com/goodsister4080/" target="_blank">@goodsister4080 팔로우 →</a>
+    <p class="cta-sub">부동산 정보, 쉽고 꾸준하게 알려드릴게요 🏠</p>
+  </div>
+
+</div>
+
+<script>
+  // 섹션 토글
+  function toggleSection(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  // 처음에 첫 섹션 열어두기
+  document.getElementById('sec1').classList.add('open');
+
+  // 모든 체크박스에 고유 ID 부여
+  document.querySelectorAll('.check-box').forEach((el, i) => {
+    el.dataset.id = 'check_' + i;
+  });
+
+  // 저장된 체크 상태 불러오기
+  function loadChecks() {
+    document.querySelectorAll('.check-box').forEach(el => {
+      if (localStorage.getItem(el.dataset.id) === '1') {
+        el.classList.add('checked');
+        const textEl = el.nextElementSibling;
+        if (textEl) textEl.classList.add('done');
+      }
+    });
+    updateProgress();
+  }
+
+  // 체크 토글 + 저장
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const isChecked = el.classList.contains('checked');
+    const textEl = el.nextElementSibling;
+    if (textEl) textEl.classList.toggle('done', isChecked);
+    localStorage.setItem(el.dataset.id, isChecked ? '1' : '0');
+    updateProgress();
+  }
+
+  // 진행률 업데이트
+  function updateProgress() {
+    const all = document.querySelectorAll('.check-box');
+    const done = document.querySelectorAll('.check-box.checked');
+    const pct = all.length ? Math.round((done.length / all.length) * 100) : 0;
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('countText').textContent = done.length + ' / ' + all.length;
+  }
+
+  // 초기화
+  function resetAll() {
+    document.querySelectorAll('.check-box').forEach(b => {
+      b.classList.remove('checked');
+      localStorage.setItem(b.dataset.id, '0');
+    });
+    document.querySelectorAll('.check-text').forEach(t => t.classList.remove('done'));
+    updateProgress();
+  }
+
+  loadChecks();
+</script>
+</body>
+</html>
